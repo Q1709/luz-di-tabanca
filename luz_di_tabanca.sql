@@ -1,0 +1,47 @@
+CREATE DATABASE IF NOT EXISTS luz_di_tabanca
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE luz_di_tabanca;
+
+CREATE TABLE IF NOT EXISTS criancas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    idade INT NOT NULL,
+    encarregado VARCHAR(150) NOT NULL,
+    relacao VARCHAR(50) NOT NULL DEFAULT 'Mãe',
+    contacto VARCHAR(50) NOT NULL,
+    deficiencia VARCHAR(60) NOT NULL,
+    prioridade VARCHAR(40) NOT NULL DEFAULT 'Normal',
+    apoios TEXT NULL,
+    observacoes TEXT NULL,
+    foto LONGTEXT NULL,
+    criado_por VARCHAR(120) NOT NULL DEFAULT 'Sistema',
+    criado_email VARCHAR(150) NOT NULL DEFAULT '',
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS membros (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(150) NOT NULL,
+    numero_bi VARCHAR(60) NOT NULL,
+    data_nascimento DATE NOT NULL,
+    data_emissao DATE NOT NULL,
+    local_emissao VARCHAR(120) NOT NULL,
+    filiacao VARCHAR(200) NOT NULL,
+    morada VARCHAR(200) NOT NULL,
+    funcao VARCHAR(120) NOT NULL,
+    foto LONGTEXT NULL,
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS utilizadores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    senha_hash VARCHAR(255) NOT NULL,
+    funcao VARCHAR(40) NOT NULL DEFAULT 'Operador',
+    avatar LONGTEXT NULL,
+    bloqueado TINYINT(1) NOT NULL DEFAULT 0,
+    atualizado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
